@@ -63,4 +63,8 @@ cmake -B build-musa -DGGML_MUSA=ON && cmake --build build-musa --target ggml-mus
 
 - 所有脚本与文档**不含 API 密钥**；密钥通过 `LLAMA_API_KEY` 环境变量运行时注入，不落盘
 - 文档中不再包含内网地址（已脱敏为 `<TAILSCALE_IP>`）
-- 仓库默认私有；如需公开请先确认路径/主机名等环境信息
+- 仓库内容已脱敏，可供公开
+
+## 许可
+
+MIT，见 [`LICENSE`](LICENSE)。本项目为针对 ggml-org/llama.cpp（MIT）在摩尔线程 MTT S80 上的优化实践记录与配套脚本，不包含上游源码本体；MUSA 工具链及驱动归其权利方所有。
