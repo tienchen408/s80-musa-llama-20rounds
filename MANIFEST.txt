@@ -1,0 +1,34 @@
+S80 Migration Kit — 20 rounds effective changes
+generated: 2026-12-25T07:01:17+08:00
+base_commit: 17cc84664dc95481dbd1dd3bf207a67a81261269 (2026-12-15)
+MUSA: 4.3.0.CC2.1 / musa_toolkits_4.3.0 ; Driver 3.0.0 ; gmi 2.2.0 ; libmusa.so.4.3.0
+OS: Ubuntu 22.04.5 LTS ; gcc 11
+--- source md5 (must match after apply) ---
+4506a4d458c8955c3b1165125b03dd67  ggml/src/ggml-cuda/mul-mat-q4-mma.cu
+9926894067793742794c1ad4299aa120  ggml/src/ggml-cuda/ggml-cuda.cu
+e9e288e96b8ae740cdc1b33c88202343  ggml/src/ggml-cuda/fusion.cu
+7c6f08026b75eec310d4b8f5dd369c8a  ggml/src/ggml-cuda/norm.cu
+0d92dc3089884bdb19704dbb51943a95  ggml/src/ggml-cuda/binbcast.cu
+--- diff files ---
+ggml/src/ggml-cuda/binbcast.cu
+ggml/src/ggml-cuda/common-context.cuh
+ggml/src/ggml-cuda/common.cuh
+ggml/src/ggml-cuda/cpy.cu
+ggml/src/ggml-cuda/fattn-common.cuh
+ggml/src/ggml-cuda/fattn-tile.cu
+ggml/src/ggml-cuda/fattn-tile.cuh
+ggml/src/ggml-cuda/fattn-vec.cuh
+ggml/src/ggml-cuda/fattn.cu
+ggml/src/ggml-cuda/fill.cu
+ggml/src/ggml-cuda/fusion.cu
+ggml/src/ggml-cuda/gated-delta-net-mma.cu
+ggml/src/ggml-cuda/gated_delta_net.cu
+ggml/src/ggml-cuda/ggml-cuda.cu
+ggml/src/ggml-cuda/mm.cu
+ggml/src/ggml-cuda/mmvq.cu
+ggml/src/ggml-cuda/norm.cu
+ggml/src/ggml-cuda/rope.cu
+ggml/src/ggml-cuda/ssm-scan.cu
+ggml/src/ggml-cuda/unary.cu
+ggml/src/ggml-musa/CMakeLists.txt
+src/llama-graph.cpp
