@@ -1,0 +1,30 @@
+# S80 生产服务配置：Qwen3.5-9B Q8_0（被 s80-9b-server.sh 读取；均写成 变量=${变量:-默认} 以便命令行环境变量临时覆盖）
+# 模型与文件
+MODEL=${MODEL:-$HOME/models/Qwen3.5-9B-Q8_0.gguf}
+ALIAS=${ALIAS:-qwen3.5-9b-q8_0}
+BIN=${BIN:-$HOME/llama.cpp/build-musa/bin/llama-server}
+LOG=${LOG:-$HOME/s80-runs/llama-server-9b-q8.log}
+PIDF=${PIDF:-$HOME/s80-runs/llama-server-9b-q8.pid}
+
+# 服务
+HOST=${HOST:-0.0.0.0}
+PORT=${PORT:-8080}
+API_KEY=${API_KEY:-}
+# CORS: localhost = 仅同源请求（消除 no API key + CORS * 警告）；如需浏览器跨域改成具体 origin 列表
+CORS_ORIGINS=${CORS_ORIGINS:-localhost}
+
+# 上下文与并发（16G 显存：32k 峰值 ~11.2G；64k 峰值 ~13.5G，均实测通过；WorkBuddy 系统提示较长，默认 64k）
+CTX=${CTX:-65536}
+NP=${NP:-1}
+
+# 速度参数（2026-12-21 实测）
+# -fa 1：d8192 解码 18.3 t/s（fa 0 只有 13.4）
+# MTP：内置 draft head，n-max 4 最优（41.6 t/s，接受率 ~65%）；设 0 关闭
+FA=${FA:-1}
+UB=${UB:-256}
+CTK=${CTK:-f16}
+CTV=${CTV:-f16}
+MTP_NMAX=${MTP_NMAX:-4}
+
+# 追加参数（如 --reasoning-budget 0、--no-mmap 等）
+EXTRA=${EXTRA:-}
