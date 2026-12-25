@@ -1,0 +1,10 @@
+[Unit]
+Description=S80 desktop guard (every 15s)
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=15s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
