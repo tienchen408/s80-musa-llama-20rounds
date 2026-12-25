@@ -1,0 +1,6 @@
+[Unit]
+Description=S80 desktop guard: free llama-server VRAM when nobody is logged into GNOME
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/s80-scripts/s80-desktop-guard.sh
