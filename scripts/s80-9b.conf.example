@@ -13,7 +13,7 @@ API_KEY=${API_KEY:-}
 # CORS: localhost = 仅同源请求（消除 no API key + CORS * 警告）；如需浏览器跨域改成具体 origin 列表
 CORS_ORIGINS=${CORS_ORIGINS:-localhost}
 
-# 上下文与并发（16G 显存：32k 峰值 ~11.2G；64k 峰值 ~13.5G，均实测通过；WorkBuddy 系统提示较长，默认 64k）
+# 上下文与并发（16G 显存：32k 峰值 ~11.2G；64k 峰值 ~13.5G，均实测通过；客户端系统提示较长，默认 64k）
 CTX=${CTX:-65536}
 NP=${NP:-1}
 
